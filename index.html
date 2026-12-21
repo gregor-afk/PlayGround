@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1017" />
+  <title>CHECKMATE: Gunfight</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient"></div>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Checkmate Gunfight home"><span class="brand-mark">C<span>×</span></span><span class="brand-name">CHECKMATE <i>GUNFIGHT</i></span></a>
+      <div class="top-center"><span class="live-dot"></span> OFFLINE TACTICAL ARENA <span class="top-divider">/</span> <span id="game-mode-label">VS AI</span></div>
+      <button class="icon-button" id="sound-toggle" aria-label="Toggle sound" title="Sound toggle">◖))</button>
+    </header>
+
+    <section class="game-layout">
+      <div class="play-column">
+        <div class="match-head">
+          <div class="round-label"><span class="eyebrow">MATCH 01</span><span class="round-value" id="turn-count">ROUND 01</span></div>
+          <div class="match-title"><h1>THE BOARD IS <em>LIVE.</em></h1><p>Every capture is a one-on-one gunfight. Win the duel to take the square.</p></div>
+          <div class="match-actions"><div class="ai-controls"><button id="mode-toggle" class="mode-toggle">VS AI</button><select id="difficulty" aria-label="AI difficulty"><option value="easy">ROOKIE</option><option value="medium" selected>TACTICIAN</option><option value="hard">GRANDMASTER</option></select></div><button class="restart-button" id="restart"><span>↻</span> NEW MATCH</button></div>
+        </div>
+        <div class="board-stage">
+          <div class="board-glow"></div>
+          <div class="board-outer">
+            <div class="file-labels" id="files-top"></div>
+            <div class="rank-labels" id="ranks-left"></div>
+            <div class="chessboard" id="board" role="grid" aria-label="Chess board"></div>
+            <div class="file-labels bottom-files" id="files-bottom"></div>
+          </div>
+          <div class="board-caption"><span>◈ &nbsp; LIVE BOARD</span><span>STANDARD RULESET <b>·</b> 8 × 8</span></div>
+        </div>
+        <div class="turn-banner" id="turn-banner">
+          <span class="turn-icon white-turn" id="turn-icon">♙</span>
+          <div><small id="turn-kicker">WHITE TO MOVE</small><strong id="turn-message">Select a piece to begin.</strong></div>
+          <span class="turn-hint" id="turn-hint">YOUR TURN <b>↗</b></span>
+        </div>
+      </div>
+
+      <aside class="side-panel">
+        <section class="player-card white-card active-player" id="white-card">
+          <div class="player-top"><div class="player-avatar white-avatar">♔</div><div class="player-info"><span class="eyebrow">PLAYER 01</span><strong>THE IVORY ORDER</strong><small>WHITE <span class="status-pill" id="white-status">ACTIVE</span></small></div><div class="score"><strong id="white-score">00</strong><span>TAKES</span></div></div>
+          <div class="weapon-row"><span class="weapon-icon">⌁</span><div><span class="eyebrow">SELECTED LOADOUT</span><strong id="white-loadout">—</strong></div><span class="power-meter" id="white-power"></span></div>
+        </section>
+        <section class="player-card black-card" id="black-card">
+          <div class="player-top"><div class="player-avatar black-avatar">♚</div><div class="player-info"><span class="eyebrow">PLAYER 02</span><strong>THE OBSIDIAN LEGION</strong><small>BLACK <span class="status-pill" id="black-status">READY</span></small></div><div class="score"><strong id="black-score">00</strong><span>TAKES</span></div></div>
+          <div class="weapon-row"><span class="weapon-icon">⌁</span><div><span class="eyebrow">SELECTED LOADOUT</span><strong id="black-loadout">—</strong></div><span class="power-meter" id="black-power"></span></div>
+        </section>
+        <section class="intel-card">
+          <div class="section-heading"><span>FIELD INTEL</span><span class="intel-live"><i></i> LIVE</span></div>
+          <div class="intel-content" id="intel-content"><div class="intel-symbol">⌖</div><div><strong>Choose your opening.</strong><p>Click a highlighted piece to see its legal moves. Captures trigger a duel.</p></div></div>
+          <div class="last-move"><span>LAST MOVE</span><strong id="last-move">—</strong></div>
+        </section>
+        <section class="arsenal-card">
+          <div class="section-heading"><span>ARSENAL CLASS</span><span class="tiny-label">RANK-BASED</span></div>
+          <div class="arsenal-grid">
+            <div><span class="mini-piece pawn-piece">♟</span><span>PAWN</span><b>PISTOL</b></div><div><span class="mini-piece rook-piece">♜</span><span>ROOK</span><b>SHOTGUN</b></div><div><span class="mini-piece knight-piece">♞</span><span>KNIGHT</span><b>SMG</b></div><div><span class="mini-piece bishop-piece">♝</span><span>BISHOP</span><b>RIFLE</b></div><div><span class="mini-piece queen-piece">♛</span><span>QUEEN</span><b>RAILGUN</b></div><div><span class="mini-piece king-piece">♚</span><span>KING</span><b>MAGNUM</b></div>
+          </div>
+        </section>
+        <footer class="side-footer"><span>CHESS × COMBAT</span><span>NO SQUARE IS SAFE <b>◆</b></span></footer>
+      </aside>
+    </section>
+    <div class="toast" id="toast" aria-live="polite"></div>
+  </main>
+
+  <div class="modal-backdrop hidden" id="battle-modal" role="dialog" aria-modal="true" aria-labelledby="battle-title">
+    <section class="battle-window">
+      <div class="battle-topline"><span><i class="live-dot"></i> CAPTURE CONTEST</span><span id="battle-coordinate">—</span><button class="close-battle" id="close-battle" aria-label="Close battle">×</button></div>
+      <div class="battle-heading"><div class="battle-kicker">SQUARE UNDER DISPUTE</div><h2 id="battle-title">A CHALLENGER <em>APPROACHES.</em></h2><p>The attacker must defeat the defender to claim this square.</p></div>
+      <div class="duelists"><div class="duelist attacker"><span class="duelist-label">ATTACKER</span><div class="duelist-piece" id="attacker-piece">♙</div><strong id="attacker-name">PAWN</strong><small id="attacker-gun">SIDEARM</small><div class="health-track"><i id="attacker-health"></i></div></div><div class="vs-mark">VS</div><div class="duelist defender"><span class="duelist-label">DEFENDER</span><div class="duelist-piece" id="defender-piece">♟</div><strong id="defender-name">PAWN</strong><small id="defender-gun">SIDEARM</small><div class="health-track"><i id="defender-health"></i></div></div></div>
+      <div class="arena-wrap"><canvas id="arena" width="840" height="300" aria-label="Gunfight arena"></canvas><div class="arena-overlay" id="arena-overlay"><span class="arena-cross">⌖</span><strong>THE DUEL BEGINS</strong><small>PRESS START WHEN READY</small></div><div class="arena-hud"><span id="arena-time">00:30</span><span>FIRST TO WIN THE DUEL</span><span id="arena-score">0 — 0</span></div></div>
+      <div class="battle-controls"><div class="controls-copy"><strong>DUEL CONTROLS</strong><span><kbd>W A S D</kbd> MOVE <b>·</b> <kbd>SPACE</kbd> FIRE &nbsp; <small>BLACK: ARROWS + ENTER</small></span></div><button id="start-duel" class="start-duel">START DUEL <span>→</span></button></div>
+      <div class="touch-controls"><div class="dpad"><button data-key="w">▲</button><button data-key="a">◀</button><button data-key="s">▼</button><button data-key="d">▶</button></div><button class="touch-fire" data-key="space">FIRE</button><div class="dpad black-dpad"><button data-key="ArrowUp">▲</button><button data-key="ArrowLeft">◀</button><button data-key="ArrowDown">▼</button><button data-key="ArrowRight">▶</button></div></div>
+      <p class="battle-footnote">A winner takes the square. A defender who survives keeps it. <span>GUNS ARE FICTIONAL GAME LOADOUTS.</span></p>
+    </section>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
