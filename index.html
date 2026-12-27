@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#101622">
+  <title>Life's Climb: Only Up</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main id="game-shell" aria-label="Life's Climb game">
+    <canvas id="game" aria-label="3D cartoon vertical platformer"></canvas>
+    <div class="grain" aria-hidden="true"></div>
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">↟</span><div><strong>LIFE'S CLIMB</strong><small>ONLY UP</small></div></div>
+      <div class="chapter-chip"><span id="chapter-dot"></span><div><small id="chapter-label">CHAPTER 01 · INFANCY</small><strong id="chapter-location">THE PLAYROOM ASCENT</strong></div></div>
+      <button class="pause-button" id="pause-button" aria-label="Pause">Ⅱ</button>
+    </header>
+    <section class="hud">
+      <div class="altitude-card"><small>ALTITUDE</small><strong><span id="altitude">0</span><i>m</i></strong><div class="altitude-track"><span id="altitude-fill"></span></div></div>
+      <div class="age-card"><div class="avatar-mini" id="avatar-mini">✦</div><div><small>GROWING UP</small><strong id="age-label">0–3 YEARS</strong></div></div>
+      <div class="power-status" id="power-status"><span>✦</span><div><small>ACTIVE ITEM</small><strong id="power-label">NONE</strong></div></div>
+    </section>
+    <div class="objective" id="objective"><span class="objective-icon">↑</span><span>Find your next foothold</span></div>
+    <div class="toast" id="toast" role="status"></div>
+    <div class="touch-ui" id="touch-ui">
+      <div class="joystick" id="joystick" aria-label="Movement joystick"><div class="joy-ring"></div><div class="joy-knob" id="joy-knob"></div></div>
+      <div class="touch-actions">
+        <button class="touch-btn item-btn" id="item-button"><span>✧</span><small>ITEM</small></button>
+        <button class="touch-btn interact-btn" id="interact-button"><span>↗</span><small>USE</small></button>
+        <button class="touch-btn jump-btn" id="jump-button"><span>↑</span><small>JUMP</small></button>
+      </div>
+    </div>
+    <div class="key-hints"><span><kbd>A</kbd><kbd>D</kbd> MOVE</span><span><kbd>SPACE</kbd> JUMP</span><span><kbd>SHIFT</kbd> ITEM</span></div>
+    <div class="screen" id="start-screen">
+      <div class="start-card"><div class="eyebrow">A LIFE IN THE MAKING</div><h1>Every step<br><em>takes you higher.</em></h1><p>From first steps to the final summit, the only way through life is up.</p><div class="start-meta"><span>↗ 4 CHAPTERS</span><span>✦ YOUR JOURNEY SAVES</span></div><button class="primary-button" id="start-button">BEGIN THE CLIMB <b>→</b></button><div class="start-foot">MOVE <b>WASD</b> <i>·</i> JUMP <b>SPACE</b> <i>·</i> TOUCH CONTROLS READY</div></div>
+    </div>
+    <div class="screen hidden" id="pause-screen"><div class="modal-card"><div class="eyebrow">TAKE A BREATH</div><h2>Journey paused</h2><p>Your climb is saved as you go.</p><div class="modal-actions"><button class="primary-button" id="resume-button">RESUME CLIMB <b>→</b></button><button class="secondary-button" id="customize-open">CONTROLLER SETTINGS</button><button class="secondary-button" id="restart-button">RESTART CHAPTER</button></div></div></div>
+    <div class="screen hidden" id="customize-screen"><div class="modal-card customize-card"><button class="back-button" id="customize-back">← BACK</button><div class="eyebrow">MAKE IT YOURS</div><h2>Touch controls</h2><label class="slider-row">Button size <span id="scale-value">100%</span><input id="scale-slider" type="range" min="60" max="140" value="100"></label><label class="slider-row">Button opacity <span id="opacity-value">82%</span><input id="opacity-slider" type="range" min="10" max="100" value="82"></label><div class="preset-label">QUICK PRESET</div><div class="preset-row"><button data-preset="classic">Classic</button><button data-preset="minimal">Minimal</button><button data-preset="neon">Neon</button></div><p class="settings-note">Controls stay on their side of the screen. Drag the joystick or action cluster to reposition.</p><button class="secondary-button" id="move-controls">REPOSITION CONTROLS</button><button class="secondary-button" id="reset-controls">RESET TO DEFAULT</button></div></div>
+    <div class="screen hidden" id="cutscene-screen"><div class="cutscene-card"><div class="cutscene-age" id="cutscene-age">A NEW CHAPTER</div><h2 id="cutscene-title">And then, everything changed.</h2><p id="cutscene-copy"></p><div class="cutscene-progress"><span></span></div><small>THE JOURNEY CONTINUES</small></div></div>
+    <div class="screen hidden" id="finish-screen"><div class="modal-card"><div class="eyebrow">AT LAST, THE SUMMIT</div><h2>You made it.</h2><p>A whole life, one brave step at a time.</p><button class="primary-button" id="finish-button">RELIVE THE CLIMB <b>↻</b></button></div></div>
+    <div class="mobile-tip" id="mobile-tip">Drag the left stick to move · tap JUMP to leap</div>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
